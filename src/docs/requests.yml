@@ -1,0 +1,14 @@
+components:
+  requestBodies:
+    UserDocuments:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            properties:
+              documents:
+                type: array
+                items:
+                  type: string
+                  format: binary

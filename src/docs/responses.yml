@@ -1,0 +1,7 @@
+components:
+  responses:
+    UserNotFound:
+      description: Usuario no encontrado
+
+    UploadSuccess:
+      description: Documentos subidos correctamente
