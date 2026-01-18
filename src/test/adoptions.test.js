@@ -1,5 +1,6 @@
 import request from "supertest";
 import { expect } from "chai";
+import { usersService, petsService, adoptionsService } from "../services/index.js";
 import app from "../app.js";
 
 
@@ -17,11 +18,12 @@ describe("Adoptions API", function () {
       .send({
         first_name: "Lujan",
         last_name: "Netri",
-        email: "Lujan@test.com",
+       email: `lujan${Date.now()}@test.com`,
         password: "123456"
       });
 
     userId = registerRes.body.payload;
+    console.log(registerRes.body);
 
     const petRes = await request(app)
       .post("/api/pets")
